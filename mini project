@@ -1,0 +1,148 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 100
+
+/* ================= SWAPPING FUNCTION =================
+   Simulates process swapping between RAM and disk
+*/
+void simulateSwapping() {
+    int memSize, n, i;
+    int process[MAX];
+
+    printf("\nEnter RAM capacity (number of processes it can hold): ");
+    scanf("%d", &memSize);
+
+    printf("Enter total number of processes: ");
+    scanf("%d", &n);
+
+    printf("Enter process IDs:\n");
+    for(i = 0; i < n; i++) {
+        scanf("%d", &process[i]);
+    }
+
+    printf("\n--- Swapping Simulation ---\n");
+
+    for(i = 0; i < n; i++) {
+        if(i < memSize) {
+            // Load processes into RAM until full
+            printf("Process %d loaded into RAM\n", process[i]);
+        } else {
+            // Swap out the oldest process and load new one
+            printf("Process %d swapped OUT, Process %d swapped IN\n",
+                   process[i - memSize], process[i]);
+        }
+    }
+}
+
+/* ================= CONTIGUOUS ALLOCATION =================
+   Allocates file in continuous memory blocks
+*/
+void contiguousAllocation() {
+    int startBlock, length, i;
+
+    printf("\nEnter starting block: ");
+    scanf("%d", &startBlock);
+
+    printf("Enter file size (number of blocks): ");
+    scanf("%d", &length);
+
+    printf("File allocated in blocks: ");
+    for(i = startBlock; i < startBlock + length; i++) {
+        printf("%d ", i);
+    }
+    printf("\n");
+}
+
+/* ================= LINKED ALLOCATION =================
+   Stores file blocks in non-contiguous manner using links
+*/
+void linkedAllocation() {
+    int n, i;
+    int blocks[MAX];
+
+    printf("\nEnter number of blocks: ");
+    scanf("%d", &n);
+
+    printf("Enter block numbers:\n");
+    for(i = 0; i < n; i++) {
+        scanf("%d", &blocks[i]);
+    }
+
+    printf("Linked Allocation Sequence:\n");
+    for(i = 0; i < n; i++) {
+        printf("%d", blocks[i]);
+        if(i != n - 1)
+            printf(" -> ");
+    }
+    printf("\n");
+}
+
+/* ================= INDEXED ALLOCATION =================
+   Uses an index block to store addresses of all blocks
+*/
+void indexedAllocation() {
+    int indexBlock, n, i;
+    int blocks[MAX];
+
+    printf("\nEnter index block number: ");
+    scanf("%d", &indexBlock);
+
+    printf("Enter number of blocks: ");
+    scanf("%d", &n);
+
+    printf("Enter block numbers:\n");
+    for(i = 0; i < n; i++) {
+        scanf("%d", &blocks[i]);
+    }
+
+    printf("Index Block: %d\n", indexBlock);
+    printf("Blocks allocated: ");
+    for(i = 0; i < n; i++) {
+        printf("%d ", blocks[i]);
+    }
+    printf("\n");
+}
+
+/* ================= MAIN FUNCTION ================= */
+int main() {
+    int choice;
+
+    while(1) {
+        printf("\n========== MENU ==========\n");
+        printf("1. Swapping Simulation\n");
+        printf("2. Contiguous Allocation\n");
+        printf("3. Linked Allocation\n");
+        printf("4. Indexed Allocation\n");
+        printf("5. Exit\n");
+        printf("Enter your choice: ");
+
+        // Input validation
+        if(scanf("%d", &choice) != 1) {
+            printf("Invalid input! Please enter a number.\n");
+            exit(0);
+        }
+
+        switch(choice) {
+            case 1:
+                simulateSwapping();
+                break;
+            case 2:
+                contiguousAllocation();
+                break;
+            case 3:
+                linkedAllocation();
+                break;
+            case 4:
+                indexedAllocation();
+                break;
+            case 5:
+                printf("Exiting program...\n");
+                exit(0);
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
